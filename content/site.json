@@ -133,6 +133,22 @@
         "wide": true
       },
       {
+        "title": "Beng Mealea and Koh Ker",
+        "fallback_title": "",
+        "kicker": "🌳 Full day trip",
+        "text": "A full day to two wild temples far out in the countryside. First Beng Mealea, a huge jungle temple, half fallen down, where you walk on wooden paths over the stones and tree roots. Then Koh Ker, an old royal capital of the Khmer empire, with a tall 7-step pyramid in the forest and brick towers wrapped in tree roots. Koh Ker is a UNESCO World Heritage Site and about 2.5 hours from Siem Reap, so relax in my cool van on the way.",
+        "note": "Driver only, without a guide: US$90. Entry tickets are not included.",
+        "quote": "",
+        "highlight": false,
+        "price": "120",
+        "from": false,
+        "per": "per van, with licensed guide",
+        "image": "/images/night/koh-ker-pyramid.jpg",
+        "message": "Hi Mr Night, I would like the Beng Mealea and Koh Ker day trip. With guide or driver only: ___ Date: ___ People: ___ Hotel: ___",
+        "show_luggage": false,
+        "wide": true
+      },
+      {
         "title": "Golf days",
         "fallback_title": "",
         "kicker": "⛳ 3 championship courses",
@@ -192,10 +208,10 @@
         "message": "Hi Mr Night, I would like the Kulen Mountain waterfall day trip. Date: ___ People: ___"
       },
       {
-        "name": "Beng Mealea",
-        "details": "Full day out of town",
-        "price": "",
-        "message": "Hi Mr Night, I would like a day trip to Beng Mealea. Date: ___ People: ___"
+        "name": "Beng Mealea and Koh Ker",
+        "details": "Full day · with licensed guide · driver only US$90",
+        "price": "120",
+        "message": "Hi Mr Night, I would like the Beng Mealea and Koh Ker day trip. With guide or driver only: ___ Date: ___ People: ___"
       },
       {
         "name": "Tonle Sap floating village",
@@ -346,7 +362,12 @@
       {
         "name": "Beng Mealea",
         "text": "A wild jungle temple, half fallen down and covered in trees, about 1.5 hours from Siem Reap.",
-        "image": "/images/stock/beng-mealea.jpg"
+        "image": "/images/night/beng-mealea-boardwalk.jpg"
+      },
+      {
+        "name": "Koh Ker",
+        "text": "An old royal capital in the forest, about 2.5 hours away: a 7-step pyramid and brick towers wrapped in tree roots. A UNESCO World Heritage Site.",
+        "image": "/images/night/koh-ker-prasat-pram.jpg"
       },
       {
         "name": "Tonle Sap floating village",
@@ -442,6 +463,18 @@
     {
       "name": "Rice paper drying in the sun",
       "image": "/images/night/battambang-rice-paper-drying.jpg"
+    },
+    {
+      "name": "Wooden steps through Beng Mealea",
+      "image": "/images/night/beng-mealea-steps.jpg"
+    },
+    {
+      "name": "A temple tower at Koh Ker",
+      "image": "/images/night/koh-ker-temple-tower.jpg"
+    },
+    {
+      "name": "Tree roots over Prasat Pram, Koh Ker",
+      "image": "/images/night/koh-ker-prasat-pram-roots.jpg"
     },
     {
       "name": "Out on the golf course",

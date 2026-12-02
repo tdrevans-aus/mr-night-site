@@ -5,7 +5,7 @@ A free, one-page website for Mr Night (Meun Reatrey), a private driver and licen
 - **All words, prices, photos and on/off switches live in one file: `content/site.json`.**
 - Mr Night edits that file (and uploads photos to `images/`) from his phone with **Pages CMS** (free).
 - A tiny build step with **no dependencies** (`node build.js`) bakes the content into plain HTML in `dist/`. Visitors without JavaScript, search engines and WhatsApp/Facebook link previews all see the full page.
-- Hosting: **Cloudflare Pages** free plan. Cost: **US$0**. A domain name is optional (about US$11 a year, which Mr Night must renew himself).
+- Hosting: **Smart Techno** (cPanel/LiteSpeed) at https://mrnighttourguide.com. The GitHub workflow `.github/workflows/publish.yml` builds the site and uploads it by FTP on every change; see **UPDATING.md**. (Cloudflare Pages, below, also works and is free.)
 
 This project is separate from any other project. It must belong to Mr Night's own accounts.
 
@@ -35,9 +35,11 @@ images/             photos (Pages CMS uploads go here); images/stock/ = credited
 credits.html        photo credits page (published, linked in the footer)
 favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png, images/og-image.jpg
 README.md, EDIT-GUIDE.md, CREDITS.md   documentation                        [not published]
+UPDATING.md         how to change prices, trips, text and photos; auto-publish set-up [not published]
 HANDOVER.md         start here: handover notes for the IT support company      [not published]
 NIGHT-SETUP.md      helper scripts: Google profile call, WhatsApp Business texts, review request [not published]
-dist/               build output (not committed; Cloudflare builds it)
+dist/               build output (not committed; the GitHub workflow or Cloudflare builds it)
+.github/workflows/publish.yml   builds, checks and uploads the site by FTP on every push to main
 ```
 
 `build.js` publishes **only** `css/`, `js/`, `images/`, `credits.html` and the favicons, plus the generated `index.html`, `404.html`, `robots.txt` and `sitemap.xml`. Documentation, the CMS config, build scripts and any QA files never go online.

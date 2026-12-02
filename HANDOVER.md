@@ -1,14 +1,18 @@
 # Handover: Mr Night's website
 
-For the IT support company that will host the site and help Mr Night with Google, TripAdvisor and so on. Start here; the other documents are listed at the end.
+For Smart Techno, the IT support company that hosts the site and helps Mr Night with Google, TripAdvisor and so on. Start here; the other documents are listed at the end.
+
+**To change prices, trips, text or photos, see [UPDATING.md](UPDATING.md).** It includes a one-time set-up that publishes every change to the live site automatically.
+
+**Who maintains it.** The site was built as a one-off favour, and the builder doesn't maintain it. From now on Smart Techno look after it: make your own copy of the code (UPDATING.md, part 1), and treat that copy as the real one.
 
 ## What it is
 
 A one-page website for **Mr Night** (official name on his guide licence: Moeurn Chanreatrei), a private driver and Ministry-of-Tourism-licensed guide in Siem Reap with a Toyota Alphard van.
 
 - **Contact:** WhatsApp / phone +855 17 843 878 · mrnighttourguide@gmail.com
-- **Current preview:** https://mrnight-preview-temp.vercel.app. This is temporary and will be switched off once your hosting is live.
-- **Cost to run:** US$0, apart from an optional domain.
+- **Live site:** https://mrnighttourguide.com (Smart Techno hosting, cPanel/LiteSpeed).
+- **Old preview:** https://mrnight-preview-temp.vercel.app is temporary and will be switched off.
 
 ## How it works (5 minutes)
 
@@ -40,13 +44,15 @@ A one-page website for **Mr Night** (official name on his guide licence: Moeurn 
 5. **TripAdvisor and similar listings.** The site has badge slots for TripAdvisor, GetYourGuide and Booking.com in `reviews`. Switch each one on only when the listing has real reviews.
 6. **WhatsApp Business.** Ready-made greeting, away and quick-reply texts and catalogue items are in `NIGHT-SETUP.md` section B. The review-request message is in section C.
 
-## Latest additions (21 Nov 2026)
+## Latest additions
 
-- **Battambang day trip.** It's a featured trip, an "All trips" line and a "Places I can take you" card, and there are 4 gallery photos. All the photos Mr Night sent for it are in `images/night/battambang-*.jpg`, including some that aren't used yet.
+- **2 Dec 2026: Beng Mealea and Koh Ker day trip.** US$120 per van with a licensed guide, US$90 driver only. It's a featured trip, an "All trips" row, a Koh Ker "Places" card and 3 gallery photos. Mr Night's photos are in `images/night/koh-ker-*.jpg` and `beng-mealea-*.jpg`. Also: `.htaccess` now redirects `www.` to the main address (see UPDATING.md), and `.github/workflows/publish.yml` builds and uploads the site automatically.
+- **22 Nov 2026: prices.** Temple day US$80, Kulen US$110, the 2-day favourite US$190 (US$80 + US$110), Battambang US$150, airport transfer US$30 one way. All per van.
+- **21 Nov 2026: Battambang day trip.** It's a featured trip, an "All trips" line and a "Places I can take you" card, and there are 4 gallery photos. All the photos Mr Night sent for it are in `images/night/battambang-*.jpg`, including some that aren't used yet.
 
 ## Still needed from Mr Night
 
-- **Prices.** Every trip currently says "Message me for price", which costs bookings. Get a "from" price per van for: the airport pick-up, a temple day, Kulen and golf. Put them in the `price` fields. **Never invent prices.** He was asked on 21 Nov 2026 whether he wants prices shown, and hasn't answered yet.
+- **Remaining prices.** These still say "Message me for price": city transfers, sunrise + small circuit, Grand circuit, Banteay Srei, Tonle Sap and golf. Add a price only when Mr Night gives you one. **Never invent prices.**
 - **Name spelling in his story.** The site says "Meun Reatrey" but his licence says "Moeurn Chanreatrei". Ask which he prefers. The licence caption already shows the official spelling.
 - The other open items are under "Things still to get" in the README.
 
@@ -66,9 +72,8 @@ A one-page website for **Mr Night** (official name on his guide licence: Moeurn 
 
 | File | What it's for |
 |---|---|
+| `UPDATING.md` | **How to change prices, trips, text and photos**, and the auto-publish set-up |
 | `README.md` | Technical details, build settings, file list, setup steps |
 | `EDIT-GUIDE.md` | Plain-English editing guide for Mr Night |
 | `NIGHT-SETUP.md` | Google profile steps, WhatsApp Business texts, review request |
 | `CREDITS.md` / `credits.html` | Stock photo credits (licences require these) |
-
-Questions about how the site was built: ask Mr Night to put you in touch with the volunteer who built it.

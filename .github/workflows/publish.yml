@@ -1,0 +1,71 @@
+# Builds the website and uploads it to the web hosting every time a change is saved on GitHub.
+# Set-up and everyday use: see UPDATING.md.
+#
+# Needs these repository secrets (Settings -> Secrets and variables -> Actions -> Secrets):
+#   FTP_SERVER    e.g. ftp.mrnighttourguide.com
+#   FTP_USERNAME  the FTP account's username
+#   FTP_PASSWORD  the FTP account's password
+# Optional repository variables (same page -> Variables tab):
+#   FTP_SERVER_DIR  folder on the server that holds index.html (default ./public_html/ , must end with /)
+#   FTP_PROTOCOL    ftps (default, encrypted) or ftp
+#   FTP_PORT        default 21
+# Without FTP_SERVER the site is still built and checked, and offered as a download ("website" artifact),
+# but nothing is uploaded.
+
+name: Build and publish the website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the site (content/site.json -> dist/)
+        run: node build.js
+
+      - name: Check the site
+        run: node tests/links.test.js
+
+      - name: Save the finished site as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist/
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Upload to the web hosting
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
+
+      - name: FTP not set up yet
+        if: env.FTP_SERVER == ''
+        run: echo "::notice title=Not uploaded::The site was built and checked but not uploaded, because the FTP_SERVER secret is not set. See UPDATING.md, or download the 'website' artifact below and upload it by hand."
